@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="chat"></div>
+  <input id="msg" placeholder="fala algo" />
+  <button onclick="send()">Enviar</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const chat = document.getElementById("chat");
+
+    socket.on("msg", data => {
+      chat.innerHTML += `<p><b>${data.user}:</b> ${data.msg}</p>`;
+    });
+
+    function send() {
+      const input = document.getElementById("msg");
+      socket.emit("msg", input.value);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
